@@ -9,11 +9,13 @@ The table will make a number of AJAX requests, and you can handle the data as yo
          die( print_r( sqlsrv_errors(), true));
     }
     
-    $sql = "INSERT INTO Table_1 (id, data) VALUES (?, ?)";
-    $params = array(1, "some data");
+    $sql = "SELECT * FROM Table_1 where ID = ?";
+    $params = array(1); //<-- selecting where Table1.ID is 1
     
     $stmt = sqlsrv_query( $conn, $sql, $params);
     if( $stmt === false ) {
          die( print_r( sqlsrv_errors(), true));
     }
+    $data = sqlsrv_query_to_json($stmt);
+    echo $data;
     ?>
